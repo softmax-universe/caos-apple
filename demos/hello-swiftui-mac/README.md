@@ -75,8 +75,8 @@ server it was imported into. To use another SDK, or another server:
    ```
 
 2. Send it: `nix run github:NixOS/nixpkgs/dc5d91f840324650bac8c379428c7037a416959a#sendme -- send ~/MacOSX.sdk.tar.xz`.
-3. In caos, run `sendme-import` with the ticket, and put the blob hash it
-   returns in `.caos-expr` as `--sdk:hash=`.
+3. In caos, run `caos-std/sendme-import` with the ticket, and put the blob
+   hash it returns in `.caos-expr` as `--sdk:hash=`.
 4. If its Swift differs (`xcrun swift --version`), change the toolchain
    version in `image/flake.nix` to match.
 
