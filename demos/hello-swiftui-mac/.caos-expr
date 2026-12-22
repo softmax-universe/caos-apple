@@ -1,15 +1,17 @@
-# A TOOL: run (or start) swift-mac to cross-compile the apps under apps/ for
-# arm64 macOS. The result is a tree: build.log, <App>.app, <App>.app.tar.gz.
-# (A tool rather than a bare `run` so start/result work.)
+# A TOOL: run (or start) this directory to cross-compile the apps under
+# apps/ for arm64 macOS, on Linux. The result is a tree: build.log, and per
+# app <App>.app (or <App>.swiftc.log if it failed). README.md says how it
+# works and how to get the result onto a Mac.
 #
 # image/ is a flake (Swift 6.1.2 Linux toolchain, upstream lld) built by
 # caos' flake-builder.
 #
 # THE SDK is pinned by its caos hash: MacOSX15.5.sdk as one .tar.xz blob,
-# brought over from the Mac by iroh. Apple's license: the SDK never leaves
-# this server. A new SDK: `sendme send` it on the Mac, run the top-level
-# sendme-import tool with the ticket, and pin the blob it returns here.
+# brought over from a Mac with caos' sendme-import. Apple's license: the SDK
+# itself never goes in this repository, and the hash only resolves on a caos
+# server that holds it. On another server, import your own (README.md) and
+# change the pin.
 HELP=<<END
-Cross-compile every app under swift-mac/apps/ (one directory of .swift files each) for arm64 macOS 15, with the Swift 6.1.2 Linux toolchain and the MacOSX 15.5 SDK. Returns a tree: build.log, and per app <App>.app, or <App>.swiftc.log if it failed. Send it to a Mac with sendme-export. Takes no arguments.
+Cross-compile every app under apps/ (one directory of .swift files each) for arm64 macOS 15, with the Swift 6.1.2 Linux toolchain and the MacOSX 15.5 SDK. Returns a tree: build.log, and per app <App>.app, or <App>.swiftc.log if it failed. Send it to a Mac with caos' sendme-export. Takes no arguments.
 END
 curry --base:@=image --worker1:@=build.sh --sdk:hash=62da7db00107e53cd43c9aa4578e31ca68a26eeb --apps:@=apps --help=$HELP
