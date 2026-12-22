@@ -1,7 +1,9 @@
 {
-  # image/: a script-worker image (same /worker contract as
-  # caos std/bash) whose userland adds the swift.org Linux toolchain, so a
-  # script can cross-compile Swift for macOS against a copied MacOSX.sdk.
+  # images/swift: a script-worker image (same /worker contract as caos
+  # std/bash) whose userland adds the swift.org Linux toolchain, so a script
+  # can cross-compile Swift for Apple platforms against an SDK copied from a
+  # Mac. It holds no SDK and no rule: rules/* curry their scripts onto it and
+  # take the SDK as an argument.
   #
   # The toolchain is the official Ubuntu 24.04 tarball, patched with
   # autoPatchelfHook to run on Nix's glibc. Its clang drives the link, but
