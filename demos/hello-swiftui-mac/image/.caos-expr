@@ -1,8 +1,0 @@
-# The image: caos' flake-builder applied to this directory. The builder is
-# named by locator at the session's pinned caos rev: `caos-core/flake-builder`
-# exists only in caos' EVALUATED root (it is what std's DEPS files mount as
-# DEEP-DEPS/flake-builder), and `dir=` descends through evaluation. A
-# subdirectory expression cannot reach the session's caos-std/ by path.
-# flake.lock is a copy of caos' root lock (a superset; nix prunes inputs this
-# flake does not declare).
-run --base:@@=github:softmax-universe/caos?rev=afeb858e42bc218b1ea0b1b818f6c86f0ecc524e&dir=caos-core/flake-builder --in:@=.

@@ -1,7 +1,9 @@
 {
-  # image/: a script-worker image (same /worker contract as
-  # caos std/bash) whose userland adds the swift.org Linux toolchain, so a
-  # script can cross-compile Swift for macOS against a copied MacOSX.sdk.
+  # images/swift: a script-worker image (same /worker contract as caos
+  # std/bash) whose userland adds the swift.org Linux toolchain, so a script
+  # can cross-compile Swift for Apple platforms against an SDK copied from a
+  # Mac. It holds no SDK and no rule: rules/* curry their scripts onto it and
+  # take the SDK as an argument.
   #
   # The toolchain is the official Ubuntu 24.04 tarball, patched with
   # autoPatchelfHook to run on Nix's glibc. Its clang drives the link, but
@@ -9,7 +11,7 @@
   # binaries are needed here; the SDK is supplied by the caller. Version
   # matches the Mac's Xcode Swift (6.1.2) so the SDK's .swiftinterface files
   # parse.
-  description = "swift-mac image: bash script worker + Swift 6.1.2 Linux toolchain";
+  description = "caos-apple images/swift: bash script worker + Swift 6.1.2 Linux toolchain + upstream lld";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -64,7 +66,7 @@
         '';
       };
 
-      workerRoot = pkgs.runCommand "swift-mac-worker-root" { } ''
+      workerRoot = pkgs.runCommand "swift-worker-root" { } ''
         mkdir -p $out
         install -m 755 ${./worker} $out/worker
       '';
@@ -73,7 +75,7 @@
       packages.${system} = {
         inherit swift;
         caosImage = pkgs.dockerTools.buildLayeredImage {
-          name = "swift-mac";
+          name = "caos-apple-swift";
           tag = "latest";
           contents = [
             workerRoot
