@@ -1,0 +1,9 @@
+# The macOS 15.5 SDK (Xcode 16.4, Apple Swift 6.1.2), as a tree holding one
+# entry, sdk.tar.xz: MacOSX15.5.sdk packed on a Mac and brought in with caos'
+# sendme-import (README.md, "Apple's SDKs").
+#
+# APPLE'S LICENSE: the SDK may not be redistributed, so it is never committed.
+# Only its caos hash is, and that resolves only on a caos server it was
+# imported into. Elsewhere, import it again: the same tarball gives the same
+# hash.
+graft --sdk.tar.xz:hash=62da7db00107e53cd43c9aa4578e31ca68a26eeb
