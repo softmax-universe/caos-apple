@@ -4,10 +4,11 @@
   # script can cross-compile Swift for macOS against a copied MacOSX.sdk.
   #
   # The toolchain is the official Ubuntu 24.04 tarball, patched with
-  # autoPatchelfHook to run on Nix's glibc. It ships clang and lld (whose
-  # ld64.lld links Mach-O), so no Apple binaries are needed here; the SDK is
-  # supplied by the caller. Version matches the Mac's Xcode Swift (6.1.2) so
-  # the SDK's .swiftinterface files parse.
+  # autoPatchelfHook to run on Nix's glibc. Its clang drives the link, but
+  # with nixpkgs' upstream lld as ld64.lld (see installPhase), so no Apple
+  # binaries are needed here; the SDK is supplied by the caller. Version
+  # matches the Mac's Xcode Swift (6.1.2) so the SDK's .swiftinterface files
+  # parse.
   description = "swift-mac image: bash script worker + Swift 6.1.2 Linux toolchain";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
