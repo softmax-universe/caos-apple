@@ -35,6 +35,9 @@ nix run github:NixOS/nixpkgs/dc5d91f840324650bac8c379428c7037a416959a#sendme -- 
 tar xf build.tar && open build/HelloSwiftUI.app
 ```
 
+The `nixpkgs` rev gives sendme 0.36.0, the version caos' own lock gives the
+tools today; both tools print theirs, and the two ends must agree.
+
 The binary is ad-hoc signed by the linker, which is enough to run it on your
 own Mac. Files written by sendme are not quarantined, so Gatekeeper does not
 step in.
