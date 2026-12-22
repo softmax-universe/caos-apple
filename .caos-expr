@@ -6,7 +6,8 @@
 #
 # caos' CORE (flake-builder, deep-deps, ...) is mounted at `caos-core/` from
 # a pinned caos rev, so a DEPS line can name `../../caos-core/flake-builder`
-# as caos' std does. The mount exists only in the evaluated tree (gitignored).
+# as caos' std does. The mount exists only in the evaluated tree, never in a
+# checkout.
 #
 # Because a locator descends through this evaluation, another repo reaches an
 # entry here with its DEEP-DEPS in place:
