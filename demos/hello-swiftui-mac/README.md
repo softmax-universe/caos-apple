@@ -16,10 +16,11 @@ the rule is named through `DEPS`. Another repository names it by locator
 
 ## Getting the app onto a Mac
 
-With caos' `sendme-export`, given the hash `eval-path` printed:
+With caos' `sendme-export`, given the hash `eval-path` printed, passed both
+as the object and as its affinity (which names the process that serves it):
 
 ```text
-run(path="caos-std/sendme-export", arguments={"object": "<hash>", "name": "build"})
+run(path="caos-std/sendme-export", arguments={"object": "<hash>", "affinity": "<hash>", "name": "build"})
 ```
 
 It returns a `sendme receive <ticket>` command at once and keeps serving for
