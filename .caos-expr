@@ -1,0 +1,18 @@
+# The repository's root expression, as caos' own (caos design/caos-expr.md,
+# "Deep deps"). Any directory here may carry a `DEPS` file naming what it
+# depends on by PATH (`../../images/swift swift`), and evaluating the tree
+# mounts each dependency, deepened and shared by hash, inside the directory
+# that declared it, at `DEEP-DEPS/<name>`.
+#
+# caos' CORE (flake-builder, deep-deps, ...) is mounted at `caos-core/` from
+# a pinned caos rev, so a DEPS line can name `../../caos-core/flake-builder`
+# as caos' std does. The mount exists only in the evaluated tree (gitignored).
+#
+# Because a locator descends through this evaluation, another repo reaches an
+# entry here with its DEEP-DEPS in place:
+#   --base:@@=github:softmax-universe/caos-apple?rev=<sha>&dir=rules/mac-app
+#
+# The caos rev is written twice: an expression variable is an object, not
+# text that can be spliced into a locator. Move both together.
+T=mount --in:@=. --caos-core:@@=github:softmax-universe/caos?rev=afeb858e42bc218b1ea0b1b818f6c86f0ecc524e&dir=caos-core
+run --base:@@=github:softmax-universe/caos?rev=afeb858e42bc218b1ea0b1b818f6c86f0ecc524e&dir=caos-core/deep-deps --in=$T
