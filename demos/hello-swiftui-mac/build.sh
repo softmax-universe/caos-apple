@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs inside swift-mac/image (via its /worker). Cross-compiles every app
+# Runs inside image/ (via its /worker). Cross-compiles every app
 # under `apps` (bound) for arm64 macOS against the unpacked SDK (`sdk`,
 # bound), and writes a result tree to /cas/out:
 #   build.log            everything below, always
