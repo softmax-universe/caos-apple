@@ -16,10 +16,11 @@ minutes when `image/` has changed.
 
 ## Getting the app onto a Mac
 
-With caos' `sendme-export`, given the result tree's hash:
+With caos' `sendme-export` (caos `std/sendme-export`, reached as
+`caos-std/sendme-export`), given the result tree's hash:
 
 ```text
-run(path="<sendme-export>", arguments={"object": "<result tree hash>", "name": "build"})
+run(path="caos-std/sendme-export", arguments={"object": "<result tree hash>", "name": "build"})
 ```
 
 It returns a `sendme receive <ticket>` command at once and keeps serving for
