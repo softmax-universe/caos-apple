@@ -19,5 +19,5 @@ imported into. Each demo's README says how to import one.
 
 ## Related tools in caos
 
-`sendme-import` and `sendme-export` (caos std) move files between caos and
+`caos-std/sendme-import` and `caos-std/sendme-export` move files between caos and
 another machine over iroh: an SDK in from a Mac, a built app back out.
