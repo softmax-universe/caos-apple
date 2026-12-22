@@ -1,5 +1,5 @@
 {
-  # swift-mac/image: a script-worker image (same /worker contract as
+  # image/: a script-worker image (same /worker contract as
   # caos std/bash) whose userland adds the swift.org Linux toolchain, so a
   # script can cross-compile Swift for macOS against a copied MacOSX.sdk.
   #
